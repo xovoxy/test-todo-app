@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { TaskProvider } from './context/TaskContext';
+import { TaskInput } from './components/TaskInput';
+import { TaskList } from './components/TaskList';
+import { ClipboardCheck } from 'lucide-react';
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function App(): React.ReactElement {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <TaskProvider>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-4 sm:py-8 px-3 sm:px-4">
+        <div className="max-w-2xl mx-auto">
+          {/* Header */}
+          <header className="mb-6 sm:mb-8 text-center">
+            <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2">
+              <ClipboardCheck className="w-8 h-8 sm:w-10 sm:h-10 text-blue-600" />
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
+                待办事项
+              </h1>
+            </div>
+            <p className="text-sm sm:text-base text-gray-600">
+              高效管理你的每日任务
+            </p>
+          </header>
+
+          {/* Main Content */}
+          <main className="space-y-4 sm:space-y-6">
+            {/* Input Section */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4">
+              <TaskInput />
+            </section>
+
+            {/* Task List Section */}
+            <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-3 sm:p-4">
+              <TaskList />
+            </section>
+          </main>
+
+          {/* Footer */}
+          <footer className="mt-6 sm:mt-8 text-center text-xs sm:text-sm text-gray-500">
+            <p>数据自动保存到本地</p>
+          </footer>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </TaskProvider>
+  );
 }
 
-export default App
+export default App;

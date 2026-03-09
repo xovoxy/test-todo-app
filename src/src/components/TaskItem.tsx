@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trash2 } from 'lucide-react';
-import { Task } from '../types/task';
+import type { Task } from '../types/task';
 import { useTaskContext } from '../context/TaskContext';
 
 interface TaskItemProps {

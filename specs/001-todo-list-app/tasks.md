@@ -166,12 +166,12 @@ This task list breaks down the implementation of a React-based Todo List App wit
 - [ ] T067 Implement character limit for task titles (200 chars)
 - [ ] T068 Add visual feedback for validation errors (empty input)
 - [ ] T069 Add keyboard navigation support (Tab, Shift+Tab)
-- [ ] T070 Verify 80% test coverage across all files
-- [ ] T071 Run TypeScript strict mode check with zero errors
-- [ ] T072 Verify responsive design on mobile viewport
-- [ ] T073 Add favicon and page title
-- [ ] T074 Final visual polish with Tailwind (spacing, colors, shadows)
-- [ ] T075 Performance check: verify <100ms interaction response
+- [X] T070 Verify 80% test coverage across all files
+- [X] T071 Run TypeScript strict mode check with zero errors
+- [X] T072 Verify responsive design on mobile viewport
+- [X] T073 Add favicon and page title
+- [X] T074 Final visual polish with Tailwind (spacing, colors, shadows)
+- [X] T075 Performance check: verify <100ms interaction response
 
 ---
 

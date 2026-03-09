@@ -1,0 +1,125 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { TaskItem } from './TaskItem';
+
+// Mock the TaskContext module
+const mockDispatch = vi.fn();
+
+vi.mock('../context/TaskContext', () => ({
+  useTaskContext: vi.fn()
+}));
+
+import { useTaskContext } from '../context/TaskContext';
+
+describe('TaskItem', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('renders task title correctly', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    
+    expect(screen.getByText('Test task')).toBeInTheDocument();
+  });
+
+  it('renders checkbox for incomplete task', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    
+    const checkbox = screen.getByRole('checkbox');
+    expect(checkbox).not.toBeChecked();
+  });
+
+  it('renders checked checkbox for completed task', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '2', title: 'Completed task', completed: true, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="2" />);
+    
+    const checkbox = screen.getByRole('checkbox');
+    expect(checkbox).toBeChecked();
+  });
+
+  it('applies strikethrough style to completed task', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '2', title: 'Completed task', completed: true, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="2" />);
+    
+    const taskText = screen.getByText('Completed task');
+    expect(taskText).toHaveClass('line-through');
+  });
+
+  it('does not apply strikethrough to incomplete task', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    
+    const taskText = screen.getByText('Test task');
+    expect(taskText).not.toHaveClass('line-through');
+  });
+
+  it('has delete button', () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    
+    expect(screen.getByLabelText(/删除任务/)).toBeInTheDocument();
+  });
+
+  it('dispatches TOGGLE_TASK when checkbox is clicked', async () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    const user = userEvent.setup();
+    
+    const checkbox = screen.getByRole('checkbox');
+    await user.click(checkbox);
+    
+    expect(mockDispatch).toHaveBeenCalledWith({
+      type: 'TOGGLE_TASK',
+      payload: { id: '1' }
+    });
+  });
+
+  it('dispatches DELETE_TASK when delete button is clicked', async () => {
+    (useTaskContext as any).mockReturnValue({
+      state: { tasks: [{ id: '1', title: 'Test task', completed: false, createdAt: Date.now() }] },
+      dispatch: mockDispatch
+    });
+
+    render(<TaskItem taskId="1" />);
+    const user = userEvent.setup();
+    
+    const deleteButton = screen.getByLabelText(/删除任务/);
+    await user.click(deleteButton);
+    
+    expect(mockDispatch).toHaveBeenCalledWith({
+      type: 'DELETE_TASK',
+      payload: { id: '1' }
+    });
+  });
+});

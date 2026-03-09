@@ -13,7 +13,7 @@ const localStorageMock = {
 
 Object.defineProperty(window, 'localStorage', {
   value: localStorageMock,
-};
+});
 
 describe('App Integration Tests', () => {
   beforeEach(() => {

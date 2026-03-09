@@ -61,11 +61,11 @@ This task list breaks down the implementation of a React-based Todo List App wit
 
 ### Tasks
 
-- [ ] T022 [US1] Create TaskInput component in src/components/TaskInput.tsx
-- [ ] T023 [US1] [P] Implement controlled input state in TaskInput
-- [ ] T024 [US1] Implement form submission with Enter key support
-- [ ] T025 [US1] [P] Add input validation (non-empty, trimmed) in src/utils/validation.ts
-- [ ] T026 [US1] Connect TaskInput to TaskContext dispatch for ADD_TASK
+- [X] T022 [US1] Create TaskInput component in src/components/TaskInput.tsx
+- [X] T023 [US1] [P] Implement controlled input state in TaskInput
+- [X] T024 [US1] Implement form submission with Enter key support
+- [X] T025 [US1] [P] Add input validation (non-empty, trimmed) in src/utils/validation.ts
+- [X] T026 [US1] Connect TaskInput to TaskContext dispatch for ADD_TASK
 - [ ] T027 [US1] Clear input field after successful task creation
 - [ ] T028 [US1] Write component tests for TaskInput in src/components/TaskInput.test.tsx
 - [ ] T029 [US1] Add basic styling to TaskInput with Tailwind

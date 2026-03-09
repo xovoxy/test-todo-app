@@ -18,14 +18,14 @@ This task list breaks down the implementation of a React-based Todo List App wit
 
 ### Tasks
 
-- [ ] T001 Initialize Vite project with React + TypeScript template at project root
-- [ ] T002 Install Tailwind CSS and configure tailwind.config.js
-- [ ] T003 Install Vitest, React Testing Library, and jsdom for testing
-- [ ] T004 Install additional dependencies: lucide-react for icons
-- [ ] T005 Configure vite.config.ts with Vitest test environment
-- [ ] T006 Setup test setup file for React Testing Library
-- [ ] T007 Configure TypeScript strict mode in tsconfig.json
-- [ ] T008 Create project folder structure (src/components, src/context, src/hooks, src/reducer, src/types, src/utils)
+- [X] T001 Initialize Vite project with React + TypeScript template at project root
+- [X] T002 Install Tailwind CSS and configure tailwind.config.js
+- [X] T003 Install Vitest, React Testing Library, and jsdom for testing
+- [X] T004 Install additional dependencies: lucide-react for icons
+- [X] T005 Configure vite.config.ts with Vitest test environment
+- [X] T006 Setup test setup file for React Testing Library
+- [X] T007 Configure TypeScript strict mode in tsconfig.json
+- [X] T008 Create project folder structure (src/components, src/context, src/hooks, src/reducer, src/types, src/utils)
 
 ---
 
